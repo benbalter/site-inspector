@@ -40,7 +40,7 @@ Gem::Specification.new do |s|
   s.add_development_dependency('rubocop', '~> 1.0')
   s.add_development_dependency('rubocop-performance', '~> 1.5')
   s.add_development_dependency('rubocop-rspec', '~> 3.0')
-  s.add_development_dependency('webmock', '~> 3.0')
+  s.add_development_dependency('webmock', '~> 4.0')
   s.metadata['rubygems_mfa_required'] = 'true'
   s.metadata['homepage_uri'] = 'https://github.com/benbalter/site-inspector'
   s.metadata['source_code_uri'] = 'https://github.com/benbalter/site-inspector'
