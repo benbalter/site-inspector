@@ -225,11 +225,7 @@ class SiteInspector
     end
 
     def respond_to_missing?(method_sym, include_private = false)
-      if checks.key?(method_sym)
-        true
-      else
-        super
-      end
+      SiteInspector::Endpoint.checks.any? { |c| c.name == method_sym } || super
     end
 
     def eql?(other)

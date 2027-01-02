@@ -302,7 +302,20 @@ describe SiteInspector::Endpoint do
 
         expect(subject.send(check.name)).not_to be_nil
         expect(subject.send(check.name).class).to eql(check)
+        expect(subject).to respond_to(check.name)
       end
+    end
+
+    it "doesn't respond to unknown methods" do
+      expect(subject).not_to respond_to(:unknown_check)
+    end
+
+    it 'can be printed and flattened' do
+      output = StringIO.new
+      output.puts(subject)
+
+      expect(output.string).to eql("http://example.com/\n")
+      expect([[subject]].flatten).to eql([subject])
     end
   end
 end
